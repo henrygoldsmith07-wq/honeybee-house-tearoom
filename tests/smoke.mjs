@@ -174,6 +174,26 @@ check('unreferenced source modules removed', () => {
   return '3 modules removed';
 });
 
+check('quick dates stop at the last bookable time', () => {
+  const select = (html.match(/<select id="b-time"[\s\S]*?<\/select>/) || [''])[0];
+  const slots = [...select.matchAll(/<option>([^<]+)<\/option>/g)].map(m => m[1]);
+  assert(slots.length > 0, 'no time options parsed');
+  const minutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  const last = Math.max(...slots.map(minutes));
+  assert(last < 975, 'last bookable time is not before closing');
+  const exp = read('experience.js');
+  assert(/time\.options/.test(exp) && /lastSlot/.test(exp), 'quick-date cutoff is not derived from the time options');
+  assert(!/>=975/.test(exp), 'quick-date cutoff still uses the 16:15 closing time');
+  return 'last slot ' + slots[slots.length - 1] + ' drives the quick-date cutoff';
+});
+
+check('booking copy handles one guest and a full day', () => {
+  const app = read('app.js');
+  assert(app.includes("'1 person'"), 'confirmation summary does not handle one person');
+  assert(app.includes('No times remain today. Choose a later day.'), 'missing no-times-remain message');
+  return '1 person / no times remain today';
+});
+
 let failed = 0;
 for (const c of checks) {
   console.log((c.ok ? 'PASS ' : 'FAIL ') + c.name + (c.detail ? ' — ' + c.detail : ''));
