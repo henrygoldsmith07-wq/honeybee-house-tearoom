@@ -8,7 +8,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 a:hover { text-decoration-color: var(--color-accent); }
 h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 600); color: var(--color-ink); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.06; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
-.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; color: var(--color-ink-2); }
+.lead { font-size: var(--text-md); line-height: 1.5; max-width: 52ch; color: var(--color-ink-2); }
 p { margin: 0 0 1em; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 img, video { max-width: 100%; height: auto; display: block; }

@@ -69,3 +69,58 @@ Four independent read-only audits (functionality/UX, CSS/design, security/SEO, d
 
 ## Accepted limitations — 16 November 2026
 The shared-pipeline CSS families were subsequently removed: a rule-by-rule prune, splitting comma-separated selector lists so live selectors survived, deleted 19,894 bytes across 271 rules whose classes have zero references in the HTML or JS. Before/after screenshots at 820px and 375px were visually identical, a full-page capture showed every section intact, the 17-check smoke test still passed and Lighthouse remained 100/100/100. A first prune attempt that dropped whole comma-separated rules broke the hero; it was reverted from backup and corrected before rerunning. Clickjacking protection cannot be expressed in a meta CSP — it needs an HTTP `frame-ancestors` or `X-Frame-Options` header from the host. A `_headers` file now supplies `X-Frame-Options: DENY` and related hardening for header-capable hosts (Netlify/Cloudflare Pages), but GitHub Pages ignores it. As defense-in-depth on the current host, both pages now include a small client-side frame guard; a framing test navigated the wrapper to the site root and removed the iframe, confirming it works. Header-based protection is still stronger, but on 17 November 2026 Henry decided to stay on GitHub Pages, accepting that header-level clickjacking protection is unavailable here; `_headers` remains as future-ready config and the frame guard is the working mitigation. The site has no authenticated state or sensitive actions, and `form-action 'none'` plus `frame-src 'none'` already limit exposure.
+
+## Specific-website-design pass — 22 December 2026
+
+**Idea sentence.** This page feels like a table by the window at Honeybee House because the first screen is a real daylight cup on a wooden table with the invitation set directly beneath it, and the thing a visitor describes is the afternoon-tea request that writes itself into an email to the tearoom.
+
+**Real material used.** Shop name; 38 Station Road, Llanishen, Cardiff CF14 5LT; 029 2075 5380; hbhtearoom@gmail.com; hours Wednesday to Saturday 09:15–16:15; mother-and-daughter team; breakfasts, lunches, homemade cakes and afternoon tea; the supplied illustrative Unsplash photographs (labelled illustrative, not the premises); the existing request form and FAQ. No prices, reviews, staff or claims were added.
+
+**References (idea copied, not layout or assets).**
+1. A café table by the window: one real cup on a wooden table, daylight, nothing else on the table. Reasons: (a) the supplied photograph is the strongest real asset and carries the mood without a stock scene; (b) a single object at true scale reads as a place, not a template; (c) it leaves the copy below calm and legible on cream.
+2. A tearoom menu card: a short invitation set under the photograph, one primary action, one quiet call. Reasons: (a) the offer is an invitation to sit down, not a hard sell; (b) two actions (request a table, call) match the two real routes; (c) the honest illustrative caption sits where a menu note would.
+3. A paper order pad: the request form builds a written note to the tearoom. Reasons: (a) the site's real mechanic is a prepared email, not a booking engine; (b) the progress steps and summary show the visitor what will be sent; (c) nothing is sent until the visitor opens their email app.
+
+**Builder's defaults, and what replaced each.**
+- Six first-screen text sizes (13, 14, 16, 18, 20, 35.1 mobile; 13, 14, 20, 21, 84 desktop) → three: 13 small, 16 body, one display size for the h1.
+- Small UI text at 14px (nav, buttons, status, mobile bar) → 16px body; brand name 20px → 16px; hero lead 18–21px → 16px.
+- A second heading size in the request confirmation (20px) → body size, so the booking screen stays at three sizes.
+- 208-character meta description → 152 characters naming the tearoom, address, offer and phone.
+- Indexing left open from the November launch preparation → pre-launch block restored (homepage `noindex, nofollow`, `robots.txt` Disallow: /) until the owner approves launch.
+
+**Three directions.**
+1. Table by the window (picked, kept from the Hallmark Garden build and tightened): daylight cup photograph on top, invitation and two actions beneath, cream paper, green pill primary, 13/16/display type.
+2. Dark tea-room menu board: a full dark-green hero with the menu as the first screen — rejected: it would hide the supplied photograph and turn an invitation into a price list the shop has not supplied.
+3. Scrapbook of the two owners: a photo-and-note collage about the mother-and-daughter team — rejected: there are no photographs of the owners or premises, and inventing that material is banned.
+
+**Signature move.** The daylight cup on the ledge above the resting headline: the supplied photograph holds the top of the first screen and the invitation sits at its base, with the live "next listed opening" line under the actions. Rejected candidates: (a) a photo carousel in the hero — cut: one strong photograph beats a carousel and the images are illustrative; (b) a live "tables free today" board — cut: there is no real availability data, so it would be invented.
+
+**Swap, squint and blind.**
+- Swap: another tearoom's name and address on the hero and facts strip breaks it (wrong address, wrong hours, wrong phone); the mother-and-daughter line and the afternoon-tea request are this shop's real material.
+- Squint: at 110px the coffee photograph, the two-line serif headline, the green pill button and the cream ground survive; blurred, the photograph band and the green pill remain.
+- Blind: not run for this page in this pass; self-review only.
+
+**Finish-rule counts (first screen, measured in Chrome at 390×844 and 1440×900).**
+
+| Rule | Before | After |
+| --- | --- | --- |
+| Text sizes | 6 mobile (13, 14, 16, 18, 20, 35.1) / 5 desktop (13, 14, 20, 21, 84) | 3 mobile (13, 16, 35.1) / 3 desktop (13, 16, 84) |
+| Fonts | 2 (Fraunces, DM Sans) | 2 (Fraunces, DM Sans) |
+| Text colours | 4 | 4 (ink, ink-2, muted, accent-ink) |
+| Radii | stated scale: 4px cards/inputs, 999px pills, 0 hero photo | unchanged stated scale; first screen pills only |
+| Shadows | 0 | 0 |
+| Gradients | 0 | 0 |
+| Eyebrow labels | 1 `.label-plain` ("(optional)" in a form label) | 1, kept: it is a form-label suffix, not an eyebrow |
+| Meta description | 208 characters | 152 characters |
+
+**Indexing (aligned with the other four previews).** The homepage now carries `<meta name="robots" content="noindex, nofollow">` and `robots.txt` is `Disallow: /` (the sitemap line stays declared and matches the canonical URL). `tests/smoke.mjs` check "launch indexing enabled" became "pre-launch indexing block in place" (asserts noindex, Disallow, no Allow, sitemap declared and consistent); README updated. No deployment, Pages enablement or publication.
+
+**Checks actually done (22 December 2026).**
+- `node tests/smoke.mjs`: 18/18 pass.
+- Chrome headless via CDP at 390×844 and 1440×900: screenshots looked at; no sideways scroll (390 / 1440); first screen 3 text sizes, 2 fonts, 4 text colours, 0 shadows, 0 gradients.
+- States: mobile menu open/close; three quick-date chips (Wed 23, Thu 24, Fri 25 Dec) set the date and summary; missing time shows "Choose a preferred time." with aria-invalid and focus on the time select; valid submit builds the confirm box with the mailto link and full request text (16px only, no overflow); no-JS first screen shows the h1 and request button; reduced motion sets animation and transition durations to 0.01ms and scroll-behavior auto; 404 page renders with noindex; first Tab shows the skip link outline.
+- Hero lead now names 38 Station Road, Llanishen.
+
+**Unchecked / not done.** Cold review by a fresh reviewer; Safari/Firefox; formal WCAG audit; Lighthouse/performance measurement; real phone answer, owner approval or launch; GitHub Pages remains disabled and canonical URLs still point at the non-live Pages URL.
+
+**Files changed.** index.html, robots.txt, tokens.css, base.css, site.css, tests/smoke.mjs, DESIGN.md, README.md.

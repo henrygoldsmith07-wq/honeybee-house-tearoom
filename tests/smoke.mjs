@@ -125,16 +125,16 @@ check('404 page is branded and self-contained', () => {
   return 'branded, no external assets, noindex';
 });
 
-check('launch indexing enabled', () => {
-  assert(!/name="robots" content="noindex/.test(html), 'homepage still noindex');
+check('pre-launch indexing block in place', () => {
+  assert(/name="robots" content="noindex/.test(html), 'homepage missing noindex');
   const r = read('robots.txt');
-  assert(/User-agent: \*/.test(r) && /Allow: \//.test(r), 'robots.txt does not allow crawling');
-  assert(!/Disallow: \//.test(r), 'robots.txt still disallows all');
+  assert(/User-agent: \*/.test(r) && /Disallow: \//.test(r), 'robots.txt does not disallow crawling');
+  assert(!/Allow: \//.test(r), 'robots.txt still allows crawling');
   assert(/Sitemap: https:\/\/[^\s]+\/sitemap\.xml/.test(r), 'sitemap not declared');
   const s = read('sitemap.xml');
   const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || '';
   assert(s.includes(canonical), 'sitemap URL differs from canonical');
-  return 'homepage indexable, sitemap declared and consistent';
+  return 'homepage noindex, robots.txt disallows all, sitemap declared and consistent';
 });
 
 check('social preview and theme are consistent', () => {
