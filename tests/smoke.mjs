@@ -185,6 +185,21 @@ check('coffee-grid image sizes match the layout', () => {
   return '3 images: full-width and half-width slots match the CSS breakpoints';
 });
 
+check('booking progress is an accessible group', () => {
+  const progress = (html.match(/<div class="form-progress"[^>]*>/) || [])[0] || '';
+  assert(/role="group"/.test(progress), 'form-progress needs role="group" for its aria-label');
+  assert(/aria-label="How a table request works"/.test(progress), 'form-progress label missing');
+  const steps = [...((html.match(/<div class="form-progress"[\s\S]*?<\/div>/) || [''])[0]).matchAll(/<span([^>]*)>/g)].map(m => m[1]);
+  assert(steps.length === 3, 'expected 3 progress steps');
+  assert(/aria-current="step"/.test(steps[0]), 'first step should carry aria-current="step"');
+  assert(!/aria-current/.test(steps[1]) && !/aria-current/.test(steps[2]), 'only the current step should carry aria-current');
+  const app = read('app.js');
+  assert(/steps\[0\]\.removeAttribute\('aria-current'\)/.test(app) && /steps\[1\]\.setAttribute\('aria-current','step'\)/.test(app), 'app.js does not move aria-current to step 2');
+  const unroled = [...html.matchAll(/<div\b[^>]*aria-label="[^"]*"[^>]*>/g)].map(m => m[0]).filter(t => !/\brole="/.test(t));
+  assert(unroled.length === 0, 'aria-label on unroled div: ' + unroled.join(' | '));
+  return 'role=group, aria-current=step on step 1, moved to step 2 in app.js';
+});
+
 let failed = 0;
 for (const c of checks) {
   console.log((c.ok ? 'PASS ' : 'FAIL ') + c.name + (c.detail ? ' — ' + c.detail : ''));
