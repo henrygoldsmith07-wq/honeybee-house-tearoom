@@ -174,6 +174,17 @@ check('unreferenced source modules removed', () => {
   return '3 modules removed';
 });
 
+check('coffee-grid image sizes match the layout', () => {
+  const grid = (html.match(/<div class="coffee-grid">([\s\S]*?)<\/div>/) || [])[1] || '';
+  const imgs = [...grid.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
+  assert(imgs.length === 3, 'expected 3 coffee-grid images');
+  const sizes = imgs.map(t => (t.match(/\bsizes="([^"]+)"/) || [])[1] || '');
+  assert(sizes[0] === '(max-width: 640px) calc(100vw - 32px), (max-width: 960px) calc(100vw - 48px), (max-width: 1440px) calc(100vw - 128px), 1312px', 'full-width figure sizes do not match the layout');
+  for (const s of sizes.slice(1)) assert(s === '(max-width: 640px) calc(100vw - 32px), (max-width: 960px) calc(50vw - 40px), (max-width: 1440px) calc(50vw - 80px), 640px', 'two-column figure sizes do not match the layout');
+  assert(!/45vw, 400px/.test(html), 'stale sizes hint still present');
+  return '3 images: full-width and half-width slots match the CSS breakpoints';
+});
+
 let failed = 0;
 for (const c of checks) {
   console.log((c.ok ? 'PASS ' : 'FAIL ') + c.name + (c.detail ? ' — ' + c.detail : ''));
