@@ -124,3 +124,17 @@ The shared-pipeline CSS families were subsequently removed: a rule-by-rule prune
 **Unchecked / not done.** Cold review by a fresh reviewer; Safari/Firefox; formal WCAG audit; Lighthouse/performance measurement; real phone answer, owner approval or launch; GitHub Pages remains disabled and canonical URLs still point at the non-live Pages URL.
 
 **Files changed.** index.html, robots.txt, tokens.css, base.css, site.css, tests/smoke.mjs, DESIGN.md, README.md.
+
+## Responsive image sizes — 27 December 2026
+
+Baseline (Chromium via CDP, local static server, `before-sizes.json`): the coffee-grid `sizes` hint `(max-width:800px) 45vw, 400px` under-selected at every tested viewport.
+
+| Viewport | Slot (CSS px) | Needed (device px) | Before | After |
+| --- | --- | --- | --- | --- |
+| 375 @2x | 343 | 686 | 480w | 960w |
+| 390 @3x | 358 | 1074 | 960w | 1440w |
+| 800 @1x | 752 / 360 | 752 / 360 | 480w / 480w | 960w / 480w |
+| 1440 @1x | 1312 / 640 | 1312 / 640 | 480w / 480w | 1440w / 960w |
+| 1440 @2x | 1312 / 640 | 2624 / 1280 | 960w / 960w | 1440w / 1440w |
+
+The hint now mirrors the CSS breakpoints (single column ≤640px with 16px gutters; two columns 641–960px with 24px gutters and 32px gap; 961–1440px with 64px gutters and 32px gap; 1440px container cap): full-width figure `(max-width: 640px) calc(100vw - 32px), (max-width: 960px) calc(100vw - 48px), (max-width: 1440px) calc(100vw - 128px), 1312px`; half-width figures `(max-width: 640px) calc(100vw - 32px), (max-width: 960px) calc(50vw - 40px), (max-width: 1440px) calc(50vw - 80px), 640px`. Page weight: 375@2x 353,548 → 575,187 bytes; 390@3x 673,128 → 991,721; 800@1x 353,548 → 476,149; 1440@1x 399,769 → 880,347; 1440@2x 673,128 → 991,721. No visual design, copy, business facts or CSP changed.
