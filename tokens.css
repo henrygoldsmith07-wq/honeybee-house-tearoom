@@ -14,13 +14,29 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(95.8% 0.024 90); --color-paper-2: oklch(92.6% 0.030 90); --color-paper-3: oklch(89% 0.034 90);
+  --color-paper: oklch(98% 0.008 106); --color-paper-2: oklch(95.2% 0.012 112); --color-paper-3: oklch(91% 0.014 116);
   --color-ink: oklch(23% 0.050 152); --color-ink-2: oklch(33% 0.048 150); --color-muted: oklch(46% 0.034 142);
-  --color-rule: oklch(83% 0.024 112); --color-rule-2: oklch(68% 0.042 138);
+  --color-rule: oklch(88% 0.014 120); --color-rule-2: oklch(76% 0.030 136);
   --color-accent: oklch(46% 0.135 142); --color-accent-2: oklch(86% 0.075 128); --color-accent-ink: oklch(97% 0.015 95);
-  --color-focus: oklch(46% 0.135 142); --tint-moss: oklch(46% 0.135 142 / 0.11); --tint-clay: oklch(54% 0.140 46 / 0.10);
+  --color-focus: oklch(46% 0.135 142); --tint-moss: oklch(46% 0.135 142 / 0.11);
   --color-field: oklch(23% 0.050 152); --color-field-ink: oklch(95.8% 0.024 90);
   --font-display: 'Fraunces', Georgia, serif; --font-body: 'DM Sans', system-ui, sans-serif; --font-outlier: 'Fraunces', Georgia, serif;
-  --radius-card: 4px; --radius-input: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --radius-card: 4px; --radius-input: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none; --shadow-soft: 0 1px 2px oklch(24% 0.03 152 / 0.06), 0 16px 32px -18px oklch(24% 0.03 152 / 0.24); --shadow-lift: inset 0 1px 0 oklch(100% 0 0 / 0.6), 0 2px 4px oklch(24% 0.03 152 / 0.05), 0 24px 44px -24px oklch(24% 0.03 152 / 0.28);
   --tracking-display: -0.02em; --display-weight: 600; --max-measure: 65ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-paper: oklch(17% 0.022 152); --color-paper-2: oklch(21% 0.024 152); --color-paper-3: oklch(25% 0.026 152);
+    --color-ink: oklch(92% 0.012 95); --color-ink-2: oklch(84% 0.014 100); --color-muted: oklch(70% 0.022 130);
+    --color-rule: oklch(30% 0.022 148); --color-rule-2: oklch(42% 0.032 146);
+    --color-accent: oklch(72% 0.105 142); --color-accent-2: oklch(82% 0.07 130); --color-accent-ink: oklch(17% 0.022 152);
+    --color-focus: oklch(78% 0.10 142);
+    --tint-moss: oklch(72% 0.105 142 / 0.16);
+    --color-field: oklch(21% 0.028 152); --color-field-ink: oklch(90% 0.012 95);
+    --color-error: oklch(72% 0.15 27);
+    --display-weight: 500;
+    --shadow-soft: 0 1px 2px oklch(0% 0 0 / 0.35), 0 16px 32px -18px oklch(0% 0 0 / 0.55);
+    --shadow-lift: inset 0 1px 0 oklch(100% 0 0 / 0.08), 0 2px 4px oklch(0% 0 0 / 0.35), 0 24px 44px -24px oklch(0% 0 0 / 0.6);
+  }
 }

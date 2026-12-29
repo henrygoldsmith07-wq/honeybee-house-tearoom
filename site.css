@@ -42,9 +42,11 @@
 .menu :focus-visible, footer :focus-visible { outline-color: var(--color-accent-2); }
 
 .facts { border-block: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
-.facts ul { list-style: none; margin: 0; padding-block: var(--space-lg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
-.facts li { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
-.facts svg { flex-shrink: 0; color: var(--color-accent); }
+.facts ul { list-style: none; margin: 0; padding-block: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.facts li { display: flex; flex-direction: column; gap: var(--space-2xs); min-width: 0; color: var(--color-ink-2); }
+.facts .stat { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(2rem, 1.4vw + 1.5rem, 2.9rem); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.facts li span { font-size: var(--text-xs); line-height: 1.35; color: var(--color-muted); }
+
 
 .coffee-editorial { padding-block: var(--section-gap); }
 .coffee-header { max-width: 700px; margin-bottom: var(--space-2xl); }
@@ -53,7 +55,7 @@
 .coffee-grid figure { min-width: 0; margin: 0; }
 .coffee-grid figure:first-child { grid-column: 1 / -1; }
 .coffee-grid figure:first-child img { aspect-ratio: 16 / 9; }
-.coffee-grid figure img { width: 100%; height: auto; object-fit: cover; border-radius: var(--radius-card); outline: var(--rule-hair) solid var(--color-rule); outline-offset: -1px; }
+.coffee-grid figure img { width: 100%; height: auto; object-fit: cover; border-radius: var(--radius-card); outline: var(--rule-hair) solid var(--color-rule); outline-offset: -1px; box-shadow: var(--shadow-soft); }
 .coffee-grid figcaption { margin-top: var(--space-sm); font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); }
 .photo-note { max-width: var(--max-measure); margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 
@@ -86,9 +88,11 @@
 .contact-list a:hover { color: var(--color-accent); }
 .contact-list svg { flex-shrink: 0; color: var(--color-accent); }
 
-.form-card { padding: var(--space-xl); background: var(--color-paper-2); border-radius: var(--radius-card); }
-.form-progress { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); list-style: none; margin: 0 0 var(--space-lg); padding: 0; font-size: var(--text-sm); color: var(--color-muted); }
-.form-progress span { border-bottom: 2px solid var(--color-rule); padding-bottom: var(--space-xs); }
+.form-card { padding: var(--space-xl); background: var(--color-paper); border-radius: var(--radius-card); box-shadow: var(--shadow-lift); }
+.form-progress { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); list-style: none; margin: 0 0 var(--space-lg); padding: 0; font-size: var(--text-xs); color: var(--color-muted); }
+.form-progress span { display: inline-flex; align-items: baseline; gap: var(--space-xs); border-bottom: 2px solid var(--color-rule); padding-bottom: var(--space-xs); }
+.form-progress b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-xl); line-height: 1; color: var(--color-rule-2); }
+.form-progress span.current b { color: var(--color-accent); }
 .form-progress span.current { border-color: var(--color-accent); color: var(--color-ink); }
 .form-intro { margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--color-ink-2); }
 .quick-dates { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-lg); }
@@ -109,14 +113,14 @@
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .booking-summary { margin-bottom: var(--space-md); padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
 .alert { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-error); border-radius: var(--radius-input); background: color-mix(in oklab, var(--color-error) 8%, var(--color-paper)); color: var(--color-error); font-size: var(--text-sm); }
-.confirm { margin-top: var(--space-lg); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-accent); }
+.confirm { margin-top: var(--space-lg); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule); box-shadow: var(--shadow-soft); }
 .confirm h3 { margin-bottom: var(--space-xs); font-size: var(--text-md); }
 .request-copy { margin-top: var(--space-md); padding: var(--space-md); border-radius: var(--radius-input); background: var(--color-paper-2); font-family: var(--font-body); font-size: var(--text-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy-buffer { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
 
 .visit-section { padding-block: var(--section-gap); background: var(--color-paper-2); }
 .visit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
-.panel { padding: var(--space-xl); background: var(--color-paper); border-radius: var(--radius-card); }
+.panel { padding: var(--space-xl); background: var(--color-paper); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
 .hours { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .hours th, .hours td { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); text-align: left; font-weight: 400; }
 .hours th { color: var(--color-ink); font-weight: 500; }
@@ -148,3 +152,8 @@ footer a:hover { color: var(--color-accent-2); }
 .foot-note { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-field-ink) 24%, transparent); font-size: var(--text-sm); color: color-mix(in oklab, var(--color-field-ink) 70%, transparent); }
 
 .mobile-bar { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  .visit-section { background: var(--color-paper); }
+  .panel, .form-card, .confirm, .image-viewer { background: var(--color-paper-2); }
+}

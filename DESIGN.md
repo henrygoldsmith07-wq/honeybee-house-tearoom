@@ -142,3 +142,20 @@ The hint now mirrors the CSS breakpoints (single column ≤640px with 16px gutte
 ## Booking progress accessibility — 27 December 2026
 
 The booking progress indicator (`1. Choose your visit / 2. Prepare your email / 3. Tearoom confirms`) had `aria-label` on an unroled `div` — prohibited by WAI-ARIA and flagged by axe-core `aria-prohibited-attr` (serious, WCAG 2.1 A) — and marked the current step only with colour and a 2px border. Fix: `role="group"` on `.form-progress` (matching `#quick-dates`), `aria-current="step"` on the current step in the markup, and `app.js` moves `aria-current="step"` from step 1 to step 2 when the request is prepared. `node tests/smoke.mjs` 20/20. No visual change.
+
+## Design pass — 29 December 2026 (UI reference pack)
+
+**Reference traits copied (docs/ui-references.md):** one strong anchor per screen (the cup photo in the hero; the big numerals in the facts strip), one accent colour per screen, big numerals, real materials and soft shadows, one idea per screen. Dark mode follows docs/dark-mode-rules.md; copy trimmed per unslop part 1 (rules 2 and 5).
+
+**Gaps found and fixed**
+- Beige ground (unslop part 5, rule 2 — "beige is the new AI slop"): `--color-paper` oklch(95.8% 0.024 90) → oklch(98% 0.008 106) (porcelain, from the saucer); `--color-paper-2/3` and the rules retuned to match.
+- Equal-weight facts list: became a three-numeral stat row — `09:15–16:15` Wednesday to Saturday, `2` family-run mother and daughter, `38` Station Road, Llanishen (Fraunces, clamp 2rem–2.9rem, tabular).
+- Flat rectangles (part 5, rule 1): added `--shadow-soft` / `--shadow-lift` tokens and applied them to the form card (now porcelain on paper), the two visit panels, the three photos, the confirm box and the image viewer; the confirm top rule moved from accent to neutral.
+- Booking progress: `1 2 3` numerals in Fraunces, current step in the accent (plain text before).
+- Hero headline: one accent word — "and *time together*" in the accent green.
+- Duplicated copy (rule 2/5): dropped the form hint under the submit button (the privacy note says the same), shortened the booking note to "Open Wednesday to Saturday only."
+- Dark theme (9 rules): tokens under `prefers-color-scheme: dark` — tinted green-black paper, cards lighter than the page, softened accent `oklch(72% 0.105 142)`, `92%` ink, display weight 500, body 380, photos dimmed to 0.86, light top edge on cards via the lift shadow, error colour lifted, dark theme-color meta.
+
+**Before/after (390×844 @2x, Chromium CDP):** before-390-*.png / after-390-*.png in `D:\openbot-scratch\OPEN-92` (copies in renders/OPEN-92).
+
+**Taste/design decisions log:** see the Round report (reports/OPEN-92.md).

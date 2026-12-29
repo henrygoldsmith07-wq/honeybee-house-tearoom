@@ -3,7 +3,7 @@
 .photo-zoom:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 .photo-zoom img { transform: none; }
 
-.image-viewer { position: fixed; inset: 0; margin: auto; width: min(1080px, calc(100% - var(--space-xl))); max-height: 80dvh; padding: var(--space-2xl) var(--space-lg) var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+.image-viewer { position: fixed; inset: 0; margin: auto; width: min(1080px, calc(100% - var(--space-xl))); max-height: 80dvh; padding: var(--space-2xl) var(--space-lg) var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-lift); }
 .image-viewer::backdrop { background: color-mix(in oklab, var(--color-ink) 82%, transparent); }
 .image-viewer img { width: auto; max-width: 100%; max-height: 60dvh; height: auto; margin-inline: auto; object-fit: contain; border-radius: var(--radius-card); }
 .image-viewer p { margin-top: var(--space-md); text-align: center; font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); }
