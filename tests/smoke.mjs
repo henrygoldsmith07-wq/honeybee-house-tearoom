@@ -200,6 +200,21 @@ check('booking progress is an accessible group', () => {
   return 'role=group, aria-current=step on step 1, moved to step 2 in app.js';
 });
 
+check('design pass: numeral facts, progress numerals and dark theme', () => {
+  const stats = [...html.matchAll(/<strong class="stat">([^<]+)<\/strong><span>([^<]+)<\/span>/g)].map(m => [m[1], m[2]]);
+  assert(stats.length === 3, 'expected 3 numeral facts, got ' + stats.length);
+  assert(stats.some(s => s[0] === '09:15–16:15' && s[1] === 'Wednesday to Saturday'), 'hours numeral fact missing');
+  assert(stats.some(s => s[0] === '38' && s[1] === 'Station Road, Llanishen'), 'address numeral fact missing');
+  const progress = (html.match(/<div class="form-progress"[\s\S]*?<\/div>/) || [''])[0];
+  assert((progress.match(/<b>\d<\/b>/g) || []).length === 3, 'progress steps lack numeral markup');
+  const tokens = read('tokens.css');
+  assert(/@media \(prefers-color-scheme: dark\)/.test(tokens), 'dark theme tokens missing');
+  assert(/--color-paper: oklch\(17%/.test(tokens), 'dark paper token missing');
+  assert(/@media \(prefers-color-scheme: dark\)/.test(read('base.css')), 'dark image and weight rules missing');
+  assert(/name="theme-color" media="\(prefers-color-scheme: dark\)"/.test(html), 'dark theme-color meta missing');
+  return '3 numeral facts, 3 progress numerals, dark theme tokens + meta';
+});
+
 let failed = 0;
 for (const c of checks) {
   console.log((c.ok ? 'PASS ' : 'FAIL ') + c.name + (c.detail ? ' — ' + c.detail : ''));
