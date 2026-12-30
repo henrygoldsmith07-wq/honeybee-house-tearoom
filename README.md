@@ -61,3 +61,15 @@ The three-step booking progress indicator carried `aria-label="How a table reque
 ## Design pass — 29 December 2026
 
 Against the UI reference pack (docs/ui-references.md): the ground is now porcelain rather than beige (palette taken from the cup and saucer), soft shadows lift the form card, visit panels, photos and viewer, the three facts are big numerals (09:15–16:15 · 2 · 38), the booking steps carry numeral 1 2 3, and the hero headline has one accent word. A `prefers-color-scheme: dark` theme follows the nine dark-mode rules (tinted green-black ground, cards lighter than the page, softened accent, `90% ink, thinner display weight, dimmed photos, light top edge) with a matching theme-color meta. Copy trimmed: the duplicate form hint and the booking note sentence. `node tests/smoke.mjs` passes 21/21 with a new design-pass check. No business facts or CSP changed.
+
+## Stylesheets without the @import chain — 29 December 2026
+
+`site.css` began with two `@import` rules (`tokens.css` and `base.css`), so the browser could only discover those two files after downloading and parsing `site.css` — a second round trip before any style applied. The page now links `tokens.css` and `base.css` directly before `site.css` and the two `@import` lines are gone; the cascade order is identical (tokens, base, site). `node tests/smoke.mjs` passes 23/23 with a check that every linked stylesheet loads directly and none uses `@import`. No visual, copy or fact change.
+
+## 404 link and orphan asset — 29 December 2026
+
+`404.html` linked back with `href="./"`, which loops on a missing URL that ends in a slash (the relative link resolves to the same 404 path). The back link is now root-relative (`/honeybee-house-tearoom/`, the canonical path). The unreferenced `assets/visit-illustration.svg` (627 B, no reference in HTML, CSS, JS or docs) was deleted. `node tests/smoke.mjs` passes 24/24.
+
+## 404 palette and theme colour — 30 December 2026
+
+After the porcelain design pass the browser theme colour and the 404 page still used the old beige (#f7f4eb). The page `theme-color`, the web manifest `theme_color` / `background_color` and the 404 meta are now the porcelain ground #f9f9f3; the 404 page palette matches the site tokens (#f9f9f3 ground, #ffffff card, #072311 ink, #1f6a19 accent, #d6d9cf rule) and gains a `prefers-color-scheme: dark` scheme (#08120b ground, #101c13 card, #e7e5dc ink, #7eb578 accent, dark text on the accent button). `node tests/smoke.mjs` passes 24/24 with a new theme-colour check. No copy or facts changed.
