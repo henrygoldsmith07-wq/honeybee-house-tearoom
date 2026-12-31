@@ -156,7 +156,7 @@ check('social preview and theme are consistent', () => {
     }
   }
   const notFound = read('404.html');
-  assert(/name="theme-color" content="#f7f4eb"/.test(notFound), '404 theme-color missing');
+  assert(/name="theme-color" content="#f9f9f3"/.test(notFound), '404 theme-color missing');
   return '1200x630 image; theme #' + meta.slice(1) + '; green illustration; icons resolve';
 });
 
@@ -225,6 +225,36 @@ check('first coffee-grid figure uses a 16:9 crop', () => {
   for (const f of ['assets/photos/responsive/coffee-together-16x9-480.jpg', 'assets/photos/responsive/coffee-together-16x9-960.jpg', 'assets/photos/responsive/coffee-together-16x9-1440.jpg']) assert(existsSync(join(root, f)), 'missing ' + f);
   assert(!/sizes="[^"]*"[^>]*data-full="[^"]*coffee-together-1440\.jpg"/.test(grid), 'portrait coffee-together file still referenced');
   return '16:9 srcset, 1440x810 box, data-full crop';
+});
+
+check('stylesheets load without an @import chain', () => {
+  const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+\.css)"/g)].map(m => m[1]);
+  const iTokens = links.indexOf('tokens.css'), iBase = links.indexOf('base.css'), iSite = links.indexOf('site.css');
+  assert(iTokens >= 0 && iBase >= 0, 'tokens.css and base.css must be linked directly in the page');
+  assert(iTokens < iSite && iBase < iSite, 'tokens.css and base.css must come before site.css');
+  for (const f of links) assert(!/@import\b/.test(read(f)), f + ' still uses @import');
+  return links.length + ' stylesheets linked directly, no @import';
+});
+
+check('404 back link is root-relative and the orphan asset is gone', () => {
+  const p = read('404.html');
+  assert(/<a class="btn btn-primary" href="\/honeybee-house-tearoom\/">/.test(p), '404 back link is not root-relative');
+  assert(!/href="\.\/"/.test(p), '404 still links to ./ (loops on a trailing-slash 404 URL)');
+  assert(!existsSync(join(root, 'assets/visit-illustration.svg')), 'orphan visit-illustration.svg still present');
+  const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || '';
+  assert(canon.endsWith('/honeybee-house-tearoom/'), '404 path no longer matches the canonical path: ' + canon);
+  return '404 → /honeybee-house-tearoom/; orphan svg removed';
+});
+
+check('theme colour matches the porcelain ground', () => {
+  const meta = (html.match(/name="theme-color" content="([^"]+)"/) || [])[1];
+  assert(meta === '#f9f9f3', 'page theme-color is not the porcelain ground: ' + meta);
+  const m = JSON.parse(read('site.webmanifest'));
+  assert(m.theme_color === '#f9f9f3' && m.background_color === '#f9f9f3', 'manifest theme/background is not the porcelain ground');
+  const p = read('404.html');
+  assert(p.includes('prefers-color-scheme:dark'), '404 has no dark scheme');
+  assert(p.includes('--base:#f9f9f3'), '404 ground is not porcelain');
+  return 'theme-color #f9f9f3 on page, manifest and 404; 404 dark scheme present';
 });
 
 let failed = 0;

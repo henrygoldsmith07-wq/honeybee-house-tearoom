@@ -3,8 +3,6 @@
  * axes: light/roman-serif/chromatic-green · posture: committed · contrast: pass · fold: pass · font slot: local Fraunces and DM Sans stand in for Vollkorn and Hanken · draw: e4eeb2 · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, the brief offers an invitation rather than an argument; the unretouched daylight photograph and the plain hours carry it */
 /* Hallmark · finish-review: in-thread · ship · 0 findings · follow-up fixes: dark-surface focus ring 2.49 to 11.14, phone head 3 lines to 2 */
-@import url("./tokens.css");
-@import url("./base.css");
 
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 .narrow { width: 100%; max-width: 760px; margin-inline: auto; padding-inline: var(--gutter); }
