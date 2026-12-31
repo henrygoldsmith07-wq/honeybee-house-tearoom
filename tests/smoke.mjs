@@ -215,6 +215,18 @@ check('design pass: numeral facts, progress numerals and dark theme', () => {
   return '3 numeral facts, 3 progress numerals, dark theme tokens + meta';
 });
 
+check('first coffee-grid figure uses a 16:9 crop', () => {
+  const grid = (html.match(/<div class="coffee-grid">([\s\S]*?)<\/div>/) || [])[1] || '';
+  const first = (grid.match(/<img\b[^>]*>/) || [''])[0];
+  assert(/coffee-together-16x9-480\.jpg 480w, assets\/photos\/responsive\/coffee-together-16x9-960\.jpg 960w, assets\/photos\/responsive\/coffee-together-16x9-1440\.jpg 1440w/.test(first), 'first figure srcset is not the 16:9 set');
+  assert(/data-full="assets\/photos\/responsive\/coffee-together-16x9-1440\.jpg"/.test(first), 'viewer does not open the 16:9 crop');
+  const w = Number((first.match(/\swidth="(\d+)"/) || [])[1] || 0), h = Number((first.match(/\sheight="(\d+)"/) || [])[1] || 0);
+  assert(w > 0 && h > 0 && Math.abs(w / h - 16 / 9) < 0.01, 'first figure width/height is not 16:9: ' + w + 'x' + h);
+  for (const f of ['assets/photos/responsive/coffee-together-16x9-480.jpg', 'assets/photos/responsive/coffee-together-16x9-960.jpg', 'assets/photos/responsive/coffee-together-16x9-1440.jpg']) assert(existsSync(join(root, f)), 'missing ' + f);
+  assert(!/sizes="[^"]*"[^>]*data-full="[^"]*coffee-together-1440\.jpg"/.test(grid), 'portrait coffee-together file still referenced');
+  return '16:9 srcset, 1440x810 box, data-full crop';
+});
+
 let failed = 0;
 for (const c of checks) {
   console.log((c.ok ? 'PASS ' : 'FAIL ') + c.name + (c.detail ? ' — ' + c.detail : ''));

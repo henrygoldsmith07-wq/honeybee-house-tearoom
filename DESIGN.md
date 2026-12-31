@@ -159,3 +159,16 @@ The booking progress indicator (`1. Choose your visit / 2. Prepare your email / 
 **Before/after (390×844 @2x, Chromium CDP):** before-390-*.png / after-390-*.png in `D:\openbot-scratch\OPEN-92` (copies in renders/OPEN-92).
 
 **Taste/design decisions log:** see the Round report (reports/OPEN-92.md).
+
+## First figure 16:9 derivative — 29 December 2026
+
+Measured with Chromium via CDP at 390×844 @2x/3x, 375×812 @2x, 800×1000 @1x, 1440×900 @1x/2x. Before, the 16:9 figure fetched 1440×2160 portrait (390,141 B) at 390@3x and 1440@1x. After: 16:9 derivatives (1440×810, 151,693 B at 1440w; 960×540, 72,214 B; 480×270, 25,104 B).
+
+| Viewport | Before bytes | After bytes |
+| --- | --- | --- |
+| 375 @2x | 577,916 | 467,208 (−110,708) |
+| 390 @3x | 994,450 | 756,002 (−238,448) |
+| 800 @1x | 478,878 | 368,170 (−110,708) |
+| 1440 @1x | 883,076 | 644,628 (−238,448) |
+| 1440 @2x | 994,450 | 756,002 (−238,448) |
+
