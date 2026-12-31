@@ -257,6 +257,14 @@ check('theme colour matches the porcelain ground', () => {
   return 'theme-color #f9f9f3 on page, manifest and 404; 404 dark scheme present';
 });
 
+check('quick-actions bar steps aside in the booking section', () => {
+  const css = read('finishing.css'), js = read('refinement.js');
+  assert(/body\.bar-off \.mobile-bar\s*\{[^}]*visibility:\s*hidden/.test(css), 'no hidden state for the mobile bar');
+  assert(/classList\.toggle\('bar-off'/.test(js), 'no observer toggling bar-off');
+  assert(/getElementById\('book'\)/.test(js), 'observer is not bound to the booking section');
+  return 'bar-off hides the mobile bar while #book crosses the middle of the viewport';
+});
+
 let failed = 0;
 for (const c of checks) {
   console.log((c.ok ? 'PASS ' : 'FAIL ') + c.name + (c.detail ? ' — ' + c.detail : ''));
