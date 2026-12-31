@@ -8,4 +8,6 @@ close.addEventListener('click',()=>dialog.close());prev.addEventListener('click'
 }
 // Highlight the section in view without moving keyboard focus.
 const links=[...document.querySelectorAll('#main-nav a[href^="#"]')];if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible){links.forEach(a=>a.removeAttribute('aria-current'));return;}links.forEach(a=>{if(a.hash==='#'+visible.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});},{rootMargin:'-10% 0px -55% 0px',threshold:[0,.1,.5]});links.forEach(a=>{const section=document.querySelector(a.hash);if(section)observer.observe(section);});}
+// The quick-actions bar steps aside while the booking section owns the middle of the screen.
+const bar=document.querySelector('.mobile-bar'),book=document.getElementById('book');if(bar&&book&&'IntersectionObserver' in window){new IntersectionObserver(entries=>{entries.forEach(e=>document.body.classList.toggle('bar-off',e.isIntersecting));},{rootMargin:'-45% 0px -45% 0px',threshold:0}).observe(book);}
 })();

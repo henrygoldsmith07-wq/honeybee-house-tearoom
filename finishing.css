@@ -15,6 +15,8 @@
   .mb-primary { background: var(--color-accent); color: var(--color-accent-ink); }
   .mb-secondary { background: transparent; color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule-2); }
   body.has-bar { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .mobile-bar { transition: transform .2s ease, visibility 0s linear 0s; }
+  body.bar-off .mobile-bar { transform: translateY(110%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
 }
 @media (max-width: 40rem) {
   .field-row { grid-template-columns: minmax(0, 1fr); }
